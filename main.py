@@ -2,6 +2,7 @@ import os,json,statistics
 def W(t,v):
  q=statistics.median(v)/3;T=[a for a,b in zip(t,v) if q<b];V=[b for a,b in zip(t,v) if q<b];m=len(V)
  if m<15 or T[-1]-T[0]<14:return'insufficient_data',None
+ if sum(V[-max(1,m//3):])/max(1,m//3)<0.95*statistics.median(V[:max(1,m//3)])and max(V[:max(1,2*m//3)])<=1.3*statistics.median(V[:max(1,m//3)]):return'no_change',None
  D=[statistics.median(V[max(0,i-2):i+3])for i in range(m)];g=sum(D)/m;s=0;k=next((i+1 for i in range(m)if (s:=max(0,s+D[i]-g))>g*1.3),0)
  if not k:
   if min(V[-2:])>=1.2*statistics.median(V[:-2])and T[-1]-T[-2]<7:return'insufficient_data',None
