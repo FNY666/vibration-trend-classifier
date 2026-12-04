@@ -16,4 +16,4 @@ def W(t,v):
  if c:j-=1
  if j<6 or m-j<7 or T[-1]-T[j]<14:return'insufficient_data',None
  return('spike_recovery'if statistics.median(D[j:])<0.8*D[j] else'sustained_rise'if c else'step_stable',T[j])
-i='/input';o='/output';d=json.load(open(i+'/'+os.listdir(i)[0]));l,x=W(*d.values());json.dump(dict(label=l,onset_time=x),open(o+'/'+os.listdir(i)[0][:-2]+'out','w'))
+i=os.environ.get('MAKEFUN_INPUT_DIR','/input');o=os.environ.get('MAKEFUN_OUTPUT_DIR','/output');d=json.load(open(i+'/'+os.listdir(i)[0]));l,x=W(*d.values());json.dump(dict(label=l,onset_time=x),open(o+'/'+os.listdir(i)[0][:-2]+'out','w'))
