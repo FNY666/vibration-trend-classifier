@@ -16,4 +16,4 @@ def W(t,v):
  c=sum(D[i]>D[i-1] for i in range(j+1,m-5))>.62*(m-j-6)
  if c:j-=1
  return('spike_recovery'if statistics.median(D[j:])<0.8*D[j] else'sustained_rise'if c else'step_stable',T[j])
-i=os.environ['MAKEFUN_INPUT_DIR'];o=os.environ['MAKEFUN_OUTPUT_DIR'];d=json.load(open(i+'/'+os.listdir(i)[0]));l,x=W(*d.values());json.dump(dict(label=l,onset_time=x),open(o+'/'+os.listdir(i)[0][:-2]+'out','w'))
+i='/input';o='/output';d=json.load(open(i+'/'+os.listdir(i)[0]));l,x=W(*d.values());json.dump(dict(label=l,onset_time=x),open(o+'/'+os.listdir(i)[0][:-2]+'out','w'))
