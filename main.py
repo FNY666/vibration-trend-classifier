@@ -12,7 +12,7 @@ def W(t,v):
   if n and T[-1]-T[m-n]<7:return'insufficient_data',None
   return'no_change',None
  z=median(D[:k]);j=k
- while j and D[j-1]>z*1.1:j-=1
+ while j and V[j-1]>z*1.1:j-=1
  if j<6 or m-j<7 or T[-1]-T[j]<14:return'insufficient_data',None
  c=sum(D[i]>D[i-1] for i in range(j+1,m-5))>.62*(m-j-6)
  if c:j-=1
