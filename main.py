@@ -12,7 +12,7 @@ def W(t,v):
   return'no_change',None
  z=statistics.median(D[:max(1,k//3)]);j=k
  while j and V[j-1]>z*1.1:j-=1
- c=sum(D[i]>D[i-1] for i in range(j+1,m-5))>.62*(m-j-6)
+ c=sum(D[i]>D[i-1] for i in range(j+1,m-4))>.62*(m-j-5)
  if c:j-=1
  if j<6 or m-j<7 or T[-1]-T[j]<14:return'insufficient_data',None
  return('spike_recovery'if statistics.median(D[j:])<0.8*D[j] else'sustained_rise'if c else'step_stable',T[j])
