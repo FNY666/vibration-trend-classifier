@@ -10,10 +10,10 @@ def W(t,v):
  if not k:
   if min(V[-2:])>=1.2*statistics.median(V[:-2])and T[-1]-T[-2]<7:return'insufficient_data',None
   return'no_change',None
- z=statistics.median(D[:k//3]);j=k
+ z=statistics.median(D[:max(1,k//3)]);j=k
  while j and V[j-1]>z*1.1:j-=1
- if j<6 or m-j<7 or T[-1]-T[j]<14:return'insufficient_data',None
  c=sum(D[i]>D[i-1] for i in range(j+1,m-5))>.62*(m-j-6)
  if c:j-=1
+ if j<6 or m-j<7 or T[-1]-T[j]<14:return'insufficient_data',None
  return('spike_recovery'if statistics.median(D[j:])<0.8*D[j] else'sustained_rise'if c else'step_stable',T[j])
 i='/input';o='/output';d=json.load(open(i+'/'+os.listdir(i)[0]));l,x=W(*d.values());json.dump(dict(label=l,onset_time=x),open(o+'/'+os.listdir(i)[0][:-2]+'out','w'))
